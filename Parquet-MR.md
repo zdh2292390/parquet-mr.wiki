@@ -14,5 +14,3 @@ You can read and write parquet files using Thrift generated classes;
 * The ParquetOutputFormat can be provided a WriteSupport to write your own objects to an event based RecordConsumer.
 * the ParquetInputFormat can be provided a ReadSupport to materialize your own POJOs by implementing a RecordConverter
 
-
-## [Column striping and record assembly explained](https://github.com/Parquet/parquet-mr/wiki/The-striping-and-assembly-algorithms-from-the-Dremel-paper)
