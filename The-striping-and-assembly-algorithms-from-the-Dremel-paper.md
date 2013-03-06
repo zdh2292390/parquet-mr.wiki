@@ -43,7 +43,7 @@ One important thing to remember to understand the examples is that not every lev
 Required fields are always defined and do not need a definition level. Non repeated fields do not need a repetition level.
 
 Here is the schema annotated with the actual levels to help follow along the example in the paper:
-![Schema annotated](https://github.com/julienledem/redelm/raw/master/doc/dremel_paper/schema.png)
+![Schema annotated](https://github.com/Parquet/parquet-mr/raw/master/doc/dremel_paper/schema.png)
 
 [Dremel paper](http://research.google.com/pubs/pub36632.html)
 
