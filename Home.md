@@ -1,4 +1,4 @@
-Parquet-mr is the java implementation of the Parquet format to be used in Hadoop
+Parquet-mr is the java implementation of the Parquet format to be used in Hadoop.
 Integration with Pig and Map/Reduce are provided
 
 ## Apache Pig integration
