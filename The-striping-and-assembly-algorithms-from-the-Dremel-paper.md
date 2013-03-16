@@ -82,7 +82,7 @@ Links.Forward: 60, R:1, D:2
 Back to the root level: R=0
 Name.Language.Code: en-us, R:0, D:2
 Name.Language.Country: us, R:0, D:3
-R = 1 (we are repeating 'Name.Language' of level 2)
+R = 2 (we are repeating 'Name.Language' of level 2)
 Name.Language.Code: en, R:2, D:2
 Name.Language.Country: NULL, R:2, D:2 (no value defined so D &lt; 3)
 Name.Url: http://A, R:0, D:2
