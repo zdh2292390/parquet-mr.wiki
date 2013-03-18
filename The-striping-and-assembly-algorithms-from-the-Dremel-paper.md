@@ -45,6 +45,8 @@ Required fields are always defined and do not need a definition level. Non repea
 Here is the schema annotated with the actual levels to help follow along the example in the paper:
 ![Schema annotated](https://github.com/Parquet/parquet-mr/raw/master/doc/dremel_paper/schema.png)
 
+Because the repetition and definition levels are bound by the depth of the schema and are small integers. They can be stored in only a few bits. A flat data structure will all required fields uses no extra bits to store the levels which are always zero. An optional field requires one extra bit to store zero if it is NULL and one if it is defined. NULL values do not need to be stored as the definition level captures this information.
+
 [Dremel paper](http://research.google.com/pubs/pub36632.html)
 
 ## Step by step:
