@@ -38,6 +38,9 @@ When a field is not defined, the definition level will be smaller than the defin
 Let's say you want to reconstruct the record but need to access only one of the fields. Re-assembling the record is doing the same traversal of the tree over again. Pick the column for the field you need and reconstruct the record as follows: When a definition level is lower than the max stop going down at this level, once a leaf as been reached go down to the repetition level and start going down from there with the next value.
 
 ## Repetition and definition levels
+
+A detailed explanation of levels can be found in [this blog post](https://blog.twitter.com/2013/dremel-made-simple-with-parquet)
+
 One important thing to remember to understand the examples is that not every level of the tree needs a new definition or repetition level. Only repeated fields increment the repetition level, only non-required fields increment the definition level. As those levels are very small bounded values they can be encoded efficiently using a few bits.
 
 Required fields are always defined and do not need a definition level. Non repeated fields do not need a repetition level.
