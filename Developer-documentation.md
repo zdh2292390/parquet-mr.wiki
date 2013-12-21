@@ -1,4 +1,4 @@
-# How to create the eclipse project
+# How to create an eclipse project
 `mvn generate-test-resources eclipse:eclipse`
 
 # How to release
