@@ -1,0 +1,1 @@
+The parquet-hive code was moved to Apache in [HIVE-5783](https://issues.apache.org/jira/browse/HIVE-5783). This will be released in Hive 0.13. Going forward, patches to the parquet-hive module, should be committed to Hive and then backported to this module which is maintained for Hive 0.10, 0.11, and 0.12 users.
