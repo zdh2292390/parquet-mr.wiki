@@ -28,7 +28,14 @@ Steps:
 
 `sudo make uninstall`
 
-
-
 # Version of the protocol buffers compiler to install
 'protoc --version' should yield 'libprotoc 2.4.1'
+
+# The travis build fails saying that the version should be at least X.Y.Z:
+```
+[WARNING] Rule 0: org.semver.enforcer.RequireSemanticVersioningConformance failed with message:
+Current codebase is incompatible with version <1.4.0>. Version should be at least <1.5.0>.
+```
+run the following command:
+`mvn release:update-versions -DautoVersionSubmodules=true`
+and set the version to X.Y.Z-SNAPSHOT
