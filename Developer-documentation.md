@@ -8,6 +8,10 @@
 
 close then release the staging repo on Sonatype (need access rights)
 
+update CHANGES.md using changelog.sh
+
+use the same changelog information to create a [release in github](https://github.com/Parquet/parquet-mr/releases)
+
 # Version of the thrift compiler to install 
 'thrift -version' should yield 'Thrift version 0.7.0'
 
