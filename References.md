@@ -16,7 +16,10 @@
   <li>CIF Column-Oriented Storage Techniques for MapReduce, Floratou, Patel, Shekita, &amp; Tata, VLDB 2011.: <a href="http://arxiv.org/pdf/1105.4252.pdf">http://arxiv.org/pdf/1105.4252.pdf</a>
   </li>
   <li>Trevni (implementation of CIF): <a href="http://cutting.github.com/trevni/spec.html">http://cutting.github.com/trevni/spec.html</a>
-  </li>
+  </li>  
+  <li>Decoding billions of integers per second through vectorization
+<a href="http://arxiv.org/abs/1209.2137">http://arxiv.org/abs/1209.2137</a>
+  </li>  
 </ul>
 <p>Execution:</p>
 <ul>
