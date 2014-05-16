@@ -33,7 +33,7 @@ Steps:
 `sudo make uninstall`
 
 # Version of the protocol buffers compiler to install
-'protoc --version' should yield 'libprotoc 2.4.1'
+'protoc --version' should yield 'libprotoc 2.5.0'
 
 # The travis build fails saying that the version should be at least X.Y.Z:
 ```
