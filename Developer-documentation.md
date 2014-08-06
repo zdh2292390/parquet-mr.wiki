@@ -2,6 +2,7 @@
 `mvn generate-test-resources eclipse:eclipse`
 
 # How to release
+`export MAVEN_OPTS="-Xmx4096m -XX:MaxPermSize=2048m"`<br>
 `mvn release:clean`<br>
 `mvn release:prepare -DautoVersionSubmodules=true`<br>
 `mvn release:perform`<br>
