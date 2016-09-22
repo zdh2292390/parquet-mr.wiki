@@ -1,4 +1,7 @@
+行式存储和列式存储的直观对比：
+
 ![](http://img.blog.csdn.net/20141115094556515?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZGNfNzI2/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/Center)
+
 从上图可以很清楚地看到，行式存储下一张表的数据都是放在一起的，但列式存储下都被分开保存了。所以它们就有了如下这些优缺点：
                          
 ![](https://github.com/zdh2292390/parquet-mr/blob/master/%E8%A1%8C%E5%BC%8F%E5%AD%98%E5%82%A8VS%E5%88%97%E5%BC%8F%E5%AD%98%E5%82%A8.png)
