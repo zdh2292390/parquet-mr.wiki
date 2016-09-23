@@ -182,31 +182,6 @@ R=0 表示一个新的record，根据schema创建一个新的nested record直到
 
 上面演示了一个column的写入和重构，那么在不同column之间是怎么跳转的呢，这里用到了有限状态机的知识，详细介绍可以参考Dremel。
 
-<pre>
- 1 procedure DissectRecord(RecordDecoder decoder,
- 2 FieldWriter writer, int repetitionLevel):
- 3 Add current repetitionLevel and definition level to writer
- 4 seenFields = {} // empty set of integers
- 5 while decoder has more field values
- 6 FieldWriter chWriter =
- 7 child of writer for field read by decoder
- 8 int chRepetitionLevel = repetitionLevel
- 9 if set seenFields contains field ID of chWriter
-10 chRepetitionLevel = tree depth of chWriter
-11 else
-12 Add field ID of chWriter to seenFields
-13 end if
-14 if chWriter corresponds to an atomic field
-15 Write value of current field read by decoder
-16 using chWriter at chRepetitionLevel
-17 else
-18 DissectRecord(new RecordDecoder for nested record
-19 read by decoder, chWriter, chRepetitionLevel)
-20 end if
-21 end while
-22 end procedure
-</pre>
-
 ###数据压缩算法
 
 列式存储给数据压缩也提供了更大的发挥空间，除了我们常见的snappy, gzip等压缩方法以外，由于列式存储同一列的数据类型是一致的，所以可以使用更多的压缩算法。
