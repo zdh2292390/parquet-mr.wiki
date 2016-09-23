@@ -49,5 +49,31 @@ parquet-format项目定义了Parquet内部的数据类型、存储格式等。
 
 ![图2 Parquet项目的结构](http://cdn3.infoqstatic.com/statics_s1_20160920-0313_u1/resource/articles/in-depth-analysis-of-parquet-column-storage-format/zh/resources/0724051.png)
 
+###Parquet数据模型
+
+理解Parquet首先要理解这个列存储格式的数据模型。我们以一个下面这样的schema和数据为例来说明这个问题。
+
+`message AddressBook {
+ required string owner;
+ repeated string ownerPhoneNumbers;
+ repeated group contacts {
+   required string name;
+   optional string phoneNumber;
+ }
+}`
+
+这个schema中每条记录表示一个人的AddressBook。有且只有一个owner，owner可以有0个或者多个ownerPhoneNumbers，owner可以有0个或者多个contacts。每个contact有且只有一个name，这个contact的phoneNumber可有可无。这个schema可以用图3的树结构来表示。
+
+每个schema的结构是这样的：根叫做message，message包含多个fields。每个field包含三个属性：repetition, type, name。repetition可以是以下三种：required（出现1次），optional（出现0次或者1次），repeated（出现0次或者多次）。type可以是一个group或者一个primitive类型。
+
+Parquet格式的数据类型没有复杂的Map, List, Set等，而是使用repeated fields 和 groups来表示。例如List和Set可以被表示成一个repeated field，Map可以表示成一个包含有key-value 对的repeated field，而且key是required的。
+
+![](http://cdn3.infoqstatic.com/statics_s1_20160920-0313_u1/resource/articles/in-depth-analysis-of-parquet-column-storage-format/zh/resources/0724052.png)
+
+###Parquet文件的存储格式
+
+那么如何把内存中每个AddressBook对象按照列式存储格式存储下来呢？
+
+在Parquet格式的存储中，一个schema的树结构有几个叶子节点，实际的存储中就会有多少column。例如上面这个schema的数据存储实际上有四个column，如图4所示。
 
 
