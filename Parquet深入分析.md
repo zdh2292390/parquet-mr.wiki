@@ -48,7 +48,7 @@ parquet-format项目定义了Parquet内部的数据类型、存储格式等。
 这里需要注意的是Avro, Thrift, Protocol Buffers都有他们自己的存储格式，但是Parquet并没有使用他们，而是使用了自己在parquet-format项目里定义的存储格式。所以如果你的应用使用了Avro等对象模型，这些数据序列化到磁盘还是使用的parquet-mr定义的转换器把他们转换成Parquet自己的存储格式。
 
 ![图2 Parquet项目的结构](http://cdn3.infoqstatic.com/statics_s1_20160920-0313_u1/resource/articles/in-depth-analysis-of-parquet-column-storage-format/zh/resources/0724051.png)
-图2 Parquet项目的结构
+            图2 Parquet项目的结构
 
 ###Parquet数据模型
 
@@ -70,6 +70,7 @@ parquet-format项目定义了Parquet内部的数据类型、存储格式等。
 Parquet格式的数据类型没有复杂的Map, List, Set等，而是使用repeated fields 和 groups来表示。例如List和Set可以被表示成一个repeated field，Map可以表示成一个包含有key-value 对的repeated field，而且key是required的。
 
 ![](http://cdn3.infoqstatic.com/statics_s1_20160920-0313_u1/resource/articles/in-depth-analysis-of-parquet-column-storage-format/zh/resources/0724052.png)
+                           图3 AddressBook的树结构表示
 
 ###Parquet文件的存储格式
 
@@ -77,4 +78,49 @@ Parquet格式的数据类型没有复杂的Map, List, Set等，而是使用repea
 
 在Parquet格式的存储中，一个schema的树结构有几个叶子节点，实际的存储中就会有多少column。例如上面这个schema的数据存储实际上有四个column，如图4所示。
 
+![](http://cdn3.infoqstatic.com/statics_s1_20160920-0313_u1/resource/articles/in-depth-analysis-of-parquet-column-storage-format/zh/resources/0724053.png)
+                    图4 AddressBook实际存储的列
 
+Parquet文件在磁盘上的分布情况如图5所示。所有的数据被水平切分成Row group，一个Row group包含这个Row group对应的区间内的所有列的column chunk。一个column chunk负责存储某一列的数据，这些数据是这一列的Repetition levels, Definition levels和values（详见后文）。一个column chunk是由Page组成的，Page是压缩和编码的单元，对数据模型来说是透明的。一个Parquet文件最后是Footer，存储了文件的元数据信息和统计信息。Row group是数据读写时候的缓存单元，所以推荐设置较大的Row group从而带来较大的并行度，当然也需要较大的内存空间作为代价。一般情况下推荐配置一个Row group大小1G，一个HDFS块大小1G，一个HDFS文件只含有一个块。
+
+![](http://cdn3.infoqstatic.com/statics_s1_20160920-0313_u1/resource/articles/in-depth-analysis-of-parquet-column-storage-format/zh/resources/0724054.png)
+                    图5 Parquet文件格式在磁盘的分布
+
+拿我们的这个schema为例，在任何一个Row group内，会顺序存储四个column chunk。这四个column都是string类型。这个时候Parquet就需要把内存中的AddressBook对象映射到四个string类型的column中。如果读取磁盘上的4个column要能够恢复出AddressBook对象。这就用到了我们前面提到的 “record shredding and assembly algorithm”。
+
+###Striping/Assembly算法
+
+对于嵌套数据类型，我们除了存储数据的value之外还需要两个变量Repetition Level(R), Definition Level(D) 才能存储其完整的信息用于序列化和反序列化嵌套数据类型。Repetition Level和 Definition Level可以说是为了支持嵌套类型而设计的，但是它同样适用于简单数据类型。在Parquet中我们只需定义和存储schema的叶子节点所在列的Repetition Level和Definition Level。
+
+###Definition Level
+
+嵌套数据类型的特点是有些field可以是空的，也就是没有定义。如果一个field是定义的，那么它的所有的父节点都是被定义的。从根节点开始遍历，当某一个field的路径上的节点开始是空的时候我们记录下当前的深度作为这个field的Definition Level。如果一个field的Definition Level等于这个field的最大Definition Level就说明这个field是有数据的。对于required类型的field必须是有定义的，所以这个Definition Level是不需要的。在关系型数据中，optional类型的field被编码成0表示空和1表示非空（或者反之）。
+
+###Repetition Level
+
+记录该field的值是在哪一个深度上重复的。只有repeated类型的field需要Repetition Level，optional 和 required类型的不需要。Repetition Level = 0 表示开始一个新的record。在关系型数据中，repetion level总是0。
+
+下面用AddressBook的例子来说明Striping和assembly的过程。
+
+对于每个column的最大的Repetion Level和 Definition Level如图6所示。
+
+![](http://cdn3.infoqstatic.com/statics_s1_20160920-0313_u1/resource/articles/in-depth-analysis-of-parquet-column-storage-format/zh/resources/0724055.png)
+             图6 AddressBook的Max Definition Level和Max Repetition Level
+
+`
+AddressBook {
+ owner: "Julien Le Dem",
+ ownerPhoneNumbers: "555 123 4567",
+ ownerPhoneNumbers: "555 666 1337",
+ contacts: {
+   name: "Dmitriy Ryaboy",
+   phoneNumber: "555 987 6543",
+ },
+ contacts: {
+   name: "Chris Aniszczyk"
+ }
+}
+AddressBook {
+ owner: "A. Nonymous"
+}
+`
