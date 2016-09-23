@@ -31,15 +31,15 @@ Parquet是语言无关的，而且不与任何一种数据处理框架绑定在�
 
 那么Parquet是如何与这些组件协作的呢？这个可以通过图2来说明。数据从内存到Parquet文件或者反过来的过程主要由以下三个部分组成：
 
-1. 存储格式(storage format)
+1 存储格式(storage format)
 
 parquet-format项目定义了Parquet内部的数据类型、存储格式等。
 
-2. 对象模型转换器(object model converters)
+2 对象模型转换器(object model converters)
 
 这部分功能由parquet-mr项目来实现，主要完成外部对象模型与Parquet内部数据类型的映射。
 
-3. 对象模型(object models)
+3 对象模型(object models)
 
 对象模型可以简单理解为内存中的数据表示，Avro, Thrift, Protocol Buffers, Hive SerDe, Pig Tuple, Spark SQL InternalRow等这些都是对象模型。Parquet也提供了一个example object model 帮助大家理解。
 
@@ -54,11 +54,17 @@ parquet-format项目定义了Parquet内部的数据类型、存储格式等。
 理解Parquet首先要理解这个列存储格式的数据模型。我们以一个下面这样的schema和数据为例来说明这个问题。
 
 `message AddressBook {
+
  required string owner;
+
  repeated string ownerPhoneNumbers;
+
  repeated group contacts {
+
    required string name;
+
    optional string phoneNumber;
+
  }
 }`
 
