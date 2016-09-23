@@ -55,14 +55,14 @@ parquet-format项目定义了Parquet内部的数据类型、存储格式等。
 
 理解Parquet首先要理解这个列存储格式的数据模型。我们以一个下面这样的schema和数据为例来说明这个问题。
 
-`message AddressBook {
- required string owner;
- repeated string ownerPhoneNumbers;
+<pre>message AddressBook {  
+ required string owner;  
+ repeated string ownerPhoneNumbers;  
  repeated group contacts {
    required string name;
    optional string phoneNumber;
  }
-}`
+}</pre>
 
 这个schema中每条记录表示一个人的AddressBook。有且只有一个owner，owner可以有0个或者多个ownerPhoneNumbers，owner可以有0个或者多个contacts。每个contact有且只有一个name，这个contact的phoneNumber可有可无。这个schema可以用图3的树结构来表示。
 
